@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Vendor Arb Remote</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0f1217;
+        --panel: #1a1c24;
+        --sky: #131b33;
+        --border: #595e6b;
+        --accent: #ffad42;
+        --title: #ffeb8c;
+        --body: #c7d6e0;
+        --dim: #808792;
+        --urgent: #eb6161;
+        --ready: #66e080;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        background:
+          radial-gradient(ellipse at top, #1a2238 0%, transparent 55%),
+          var(--bg);
+        color: var(--body);
+        min-height: 100vh;
+      }
+      main { padding: 1.25rem 1.35rem 2rem; max-width: 440px; }
+      h1 {
+        margin: 0 0 0.15rem;
+        font-size: 1.45rem;
+        font-weight: 650;
+        color: var(--title);
+        letter-spacing: 0.02em;
+      }
+      .rule {
+        height: 2px;
+        margin: 0.55rem 0 0.85rem;
+        background: linear-gradient(90deg, var(--accent), transparent 70%);
+        opacity: 0.9;
+      }
+      label {
+        display: block;
+        margin-top: 1rem;
+        color: var(--dim);
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .making { font-size: 1.05rem; margin: 0.35rem 0 0; color: var(--body); }
+      .eta { font-size: 1.2rem; color: var(--accent); }
+      button.sound {
+        margin-top: 0.6rem;
+        background: var(--sky);
+        color: var(--body);
+        border: 1px solid var(--border);
+      }
+      button.sound.stop {
+        background: #3a1414;
+        border-color: var(--urgent);
+        color: #ffb0b0;
+      }
+      h2 {
+        margin: 1.1rem 0 0.3rem;
+        font-size: 0.72rem;
+        color: var(--dim);
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .list div { padding: 0.15rem 0; color: var(--body); }
+      .buy {
+        padding: 0.7rem 0.8rem;
+        background: var(--panel);
+        border: 1px solid #2a2e38;
+        border-radius: 0.35rem;
+      }
+      .buy.urgent {
+        background: #2a1212;
+        border-color: #5a2a2a;
+      }
+      .action {
+        font-size: 1.85rem;
+        margin: 0.35rem 0 0.2rem;
+        text-transform: capitalize;
+        color: var(--title);
+        font-weight: 650;
+      }
+      .hint {
+        margin-top: 0.8rem;
+        padding: 0.7rem 0.8rem;
+        background: var(--panel);
+        border: 1px solid #2a2e38;
+        border-left: 3px solid var(--accent);
+        border-radius: 0.25rem;
+      }
+      .hint.urgent {
+        border-left-color: var(--urgent);
+        background: #2a1212;
+      }
+      .status-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.55rem;
+        margin: 0.85rem 0 0.35rem;
+      }
+      .status-chip {
+        border-radius: 0.35rem;
+        padding: 0.7rem 0.8rem;
+        border: 1px solid #2a2e38;
+        background: var(--panel);
+      }
+      .status-chip .status-label {
+        display: block;
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--dim);
+        margin-bottom: 0.2rem;
+      }
+      .status-chip .status-value {
+        display: block;
+        font-size: 1.45rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        line-height: 1.1;
+        color: var(--title);
+      }
+      .status-chip.presence.here { background: #142016; border-color: #2d4a2a; }
+      .status-chip.presence.here .status-value { color: var(--ready); }
+      .status-chip.presence.afk { background: #2a1212; border-color: #5a2a2a; }
+      .status-chip.presence.afk .status-value { color: #ffb0b0; }
+      .status-chip.presence.unknown .status-value { color: var(--dim); }
+      .status-chip.activity.idle { background: #121828; border-color: #2a3a58; }
+      .status-chip.activity.idle .status-value { color: #9ec0ff; }
+      .status-chip.activity.crafting { background: #221a10; border-color: #6a5018; }
+      .status-chip.activity.crafting .status-value { color: var(--accent); }
+      .status-chip.activity.unknown .status-value { color: var(--dim); }
+      .status-sub { min-height: 1.3rem; color: var(--dim); font-size: 0.95rem; }
+      .finish { font-size: 1.25rem; color: var(--body); }
+      .left { font-size: 1.85rem; margin: 0.2rem 0; color: var(--title); font-weight: 650; }
+      button {
+        margin-top: 1rem;
+        padding: 0.85rem 0.9rem;
+        font-size: 1rem;
+        border: 0;
+        border-radius: 0.35rem;
+        background: var(--accent);
+        color: #1a1208;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button:hover { filter: brightness(1.08); }
+      .actions { display: flex; gap: 0.5rem; }
+      .actions button {
+        flex: 1;
+        background: var(--sky);
+        color: var(--body);
+        border: 1px solid var(--border);
+      }
+      .actions button:hover {
+        background: #332a18;
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+      a { color: var(--accent); word-break: break-all; }
+      .muted { color: var(--dim); }
+      .qr-wrap {
+        margin-top: 0.55rem;
+        background: #fff;
+        display: inline-block;
+        padding: 12px;
+        border-radius: 4px;
+        border: 1px solid var(--border);
+      }
+      #qr { display: block; width: 280px; height: 280px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Auto Crafter</h1>
+      <div class="rule" aria-hidden="true"></div>
+      <label>Scan with your phone</label>
+      <div class="qr-wrap"><img id="qr" alt="Phone link" /></div>
+      <p class="muted" id="when">Looking for the game window…</p>
+      <div class="status-row">
+        <div class="status-chip presence unknown" id="presenceChip">
+          <span class="status-label">Presence</span>
+          <span class="status-value" id="afk">—</span>
+        </div>
+        <div class="status-chip activity unknown" id="activityChip">
+          <span class="status-label">Activity</span>
+          <span class="status-value" id="activityValue">—</span>
+        </div>
+      </div>
+      <div class="status-sub" id="activityDetail">Waiting for the data link…</div>
+      <h2>Next step</h2>
+      <div class="action" id="action">—</div>
+      <div id="detail"></div>
+      <div class="muted" id="interact"></div>
+      <div id="hint"></div>
+      <h2>Craft detail</h2>
+      <div class="making" id="making">Idle — not crafting</div>
+      <div class="eta" id="eta"></div>
+      <button id="sound" class="sound" type="button">Turn on alert sound</button>
+      <h2>Crafts left</h2>
+      <div class="left" id="left">—</div>
+      <div class="finish" id="finish"></div>
+      <div class="list" id="craft"></div>
+      <h2>Can sell</h2>
+      <div class="list" id="sell"></div>
+      <h2>Should buy</h2>
+      <div class="buy" id="buy"></div>
+      <div class="actions">
+        <button id="next" type="button">Next step</button>
+        <button id="left-turn" type="button">Turn left</button>
+      </div>
+      <p class="muted" id="note"></p>
+      <label for="phone">Phone link</label>
+      <p id="phone"></p>
+    </main>
+    <script src="remote-renderer.js"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+## Interface: 16001
+## Title: Auto Crafter
+## Notes: Whitelist crafts and vendor sells, with a phone data-link remote.
+## Author: local
+## Version: 0.1.0
+## SavedVariables: AutoCrafterDB
+
+Actions.lua
+Remote.lua
